@@ -1,6 +1,6 @@
 <?php
 
-namespace Attia\MqttBundle\DependencyInjection;
+namespace Mattia\MqttBundle\DependencyInjection;
 
 use Symfony\Component\Config\Definition\Builder\ArrayNodeDefinition;
 use Symfony\Component\Config\Definition\Builder\NodeBuilder;
@@ -11,7 +11,7 @@ class Configuration implements ConfigurationInterface
 {
     public function getConfigTreeBuilder(): TreeBuilder
     {
-        $treeBuilder = new TreeBuilder('attia_mqtt');
+        $treeBuilder = new TreeBuilder('mattia_mqtt');
 
         /** @var ArrayNodeDefinition $rootNode */
         $rootNode = $treeBuilder->getRootNode();

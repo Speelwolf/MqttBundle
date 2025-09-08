@@ -4,21 +4,21 @@
     xsi:schemaLocation="http://symfony.com/schema/dic/services https://symfony.com/schema/dic/services/services-1.0.xsd">
 
     <services>
-        <service id="Attia\MqttBundle\Factory\MqttClientFactory"
-            class="Attia\MqttBundle\Factory\MqttClientFactory" public="false">
+        <service id="Mattia\MqttBundle\Factory\MqttClientFactory"
+            class="Mattia\MqttBundle\Factory\MqttClientFactory" public="false">
             <argument type="service" id="monolog.logger.mqtt" on-invalid="ignore" />
         </service>
 
-        <service id="Attia\MqttBundle\Service\MqttService"
-            class="Attia\MqttBundle\Service\MqttService" public="true">
+        <service id="Mattia\MqttBundle\Service\MqttService"
+            class="Mattia\MqttBundle\Service\MqttService" public="true">
             <argument type="collection"></argument>
-            <argument type="service" id="Attia\MqttBundle\Factory\MqttClientFactory" />
+            <argument type="service" id="Mattia\MqttBundle\Factory\MqttClientFactory" />
             <argument type="service" id="monolog.logger.mqtt" on-invalid="ignore" />
         </service>
 
-        <service id="Attia\MqttBundle\Command\MqttPingCommand"
-            class="Attia\MqttBundle\Command\MqttPingCommand" public="false">
-            <argument type="service" id="Attia\MqttBundle\Service\MqttService" />
+        <service id="Mattia\MqttBundle\Command\MqttPingCommand"
+            class="Mattia\MqttBundle\Command\MqttPingCommand" public="false">
+            <argument type="service" id="Mattia\MqttBundle\Service\MqttService" />
             <tag name="console.command" />
         </service>
     </services>

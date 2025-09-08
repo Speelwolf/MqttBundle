@@ -1,6 +1,6 @@
 <?php
 
-namespace Attia\MqttBundle\Contract;
+namespace Mattia\MqttBundle\Contract;
 
 interface MqttClientInterface
 {

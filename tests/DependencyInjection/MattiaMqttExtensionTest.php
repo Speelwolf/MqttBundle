@@ -1,21 +1,21 @@
 <?php
 
-namespace Attia\MqttBundle\Tests\DependencyInjection;
+namespace Mattia\MqttBundle\Tests\DependencyInjection;
 
-use Attia\MqttBundle\DependencyInjection\AttiaMqttExtension;
-use Attia\MqttBundle\Service\MqttService;
+use Mattia\MqttBundle\DependencyInjection\MattiaMqttExtension;
+use Mattia\MqttBundle\Service\MqttService;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Reference;
 
-class AttiaMqttExtensionTest extends TestCase
+class MattiaMqttExtensionTest extends TestCase
 {
-    private AttiaMqttExtension $extension;
+    private MattiaMqttExtension $extension;
     private ContainerBuilder $container;
 
     protected function setUp(): void
     {
-        $this->extension = new AttiaMqttExtension();
+        $this->extension = new MattiaMqttExtension();
         $this->container = new ContainerBuilder();
     }
 
@@ -40,7 +40,7 @@ class AttiaMqttExtensionTest extends TestCase
         $this->assertFalse($arguments[0]['use_tls']);
 
         $this->assertInstanceOf(Reference::class, $arguments[1]);
-        $this->assertEquals('Attia\MqttBundle\Factory\MqttClientFactory', $arguments[1]->__toString());
+        $this->assertEquals('Mattia\MqttBundle\Factory\MqttClientFactory', $arguments[1]->__toString());
 
         $this->assertInstanceOf(Reference::class, $arguments[2]);
         $this->assertEquals('monolog.logger.mqtt', $arguments[2]->__toString());
@@ -165,7 +165,7 @@ class AttiaMqttExtensionTest extends TestCase
 
     public function testGetAlias(): void
     {
-        $this->assertEquals('attia_mqtt', $this->extension->getAlias());
+        $this->assertEquals('mattia_mqtt', $this->extension->getAlias());
     }
 
     public function testLoadWithTlsConfiguration(): void
@@ -218,9 +218,9 @@ class AttiaMqttExtensionTest extends TestCase
         $factoryReference = $arguments[1];
         $this->assertInstanceOf(Reference::class, $factoryReference);
 
-        $this->assertEquals('Attia\MqttBundle\Factory\MqttClientFactory', $factoryReference->__toString());
+        $this->assertEquals('Mattia\MqttBundle\Factory\MqttClientFactory', $factoryReference->__toString());
 
-        $factoryDefinition = $this->container->getDefinition('Attia\MqttBundle\Factory\MqttClientFactory');
+        $factoryDefinition = $this->container->getDefinition('Mattia\MqttBundle\Factory\MqttClientFactory');
         $factoryArguments = $factoryDefinition->getArguments();
         $loggerReference = $factoryArguments[0];
         $this->assertInstanceOf(Reference::class, $loggerReference);

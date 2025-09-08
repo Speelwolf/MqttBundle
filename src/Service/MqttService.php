@@ -1,9 +1,9 @@
 <?php
 
-namespace Attia\MqttBundle\Service;
+namespace Mattia\MqttBundle\Service;
 
-use Attia\MqttBundle\Contract\MqttClientInterface;
-use Attia\MqttBundle\Factory\MqttClientFactory;
+use Mattia\MqttBundle\Contract\MqttClientInterface;
+use Mattia\MqttBundle\Factory\MqttClientFactory;
 use Psr\Log\LoggerInterface;
 
 class MqttService

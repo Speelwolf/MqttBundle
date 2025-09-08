@@ -1,13 +1,13 @@
 <?php
 
-namespace Attia\MqttBundle\DependencyInjection;
+namespace Mattia\MqttBundle\DependencyInjection;
 
 use Symfony\Component\Config\FileLocator;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Extension\Extension;
 use Symfony\Component\DependencyInjection\Loader\XmlFileLoader;
 
-class AttiaMqttExtension extends Extension
+class MattiaMqttExtension extends Extension
 {
     public function load(array $configs, ContainerBuilder $container): void
     {
@@ -17,7 +17,7 @@ class AttiaMqttExtension extends Extension
         $configuration = new Configuration();
         $config = $this->processConfiguration($configuration, $configs);
 
-        $mqttServiceDefinition = $container->getDefinition('Attia\MqttBundle\Service\MqttService');
+        $mqttServiceDefinition = $container->getDefinition('Mattia\MqttBundle\Service\MqttService');
         $mqttServiceDefinition->setArgument(0, $config['mqtt']);
     }
 }

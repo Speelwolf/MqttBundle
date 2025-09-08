@@ -11,7 +11,7 @@ A comprehensive Symfony bundle for MQTT (Message Queuing Telemetry Transport) me
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Symfony](https://img.shields.io/badge/Symfony-6.4+-green.svg)](https://symfony.com)
 [![PHP](https://img.shields.io/badge/PHP-8.1+-blue.svg)](https://php.net)
-[![Packagist](https://img.shields.io/packagist/v/attia/mqtt-bundle)](https://packagist.org/packages/attia/mqtt-bundle)
+[![Packagist](https://img.shields.io/packagist/v/mattia/mqtt-bundle)](https://packagist.org/packages/mattia/mqtt-bundle)
 
 ## ✨ Features
 
@@ -40,7 +40,7 @@ Below is our planned roadmap — stay tuned for updates!
 ### Step 1: Install via Composer
 
 ```bash
-composer require attia/mqtt-bundle
+composer require mattia/mqtt-bundle
 ```
 
 ### Step 2: Register the Bundle
@@ -52,7 +52,7 @@ Add the bundle to your `config/bundles.php`:
 
 return [
     // ... other bundles
-    Attia\MqttBundle\AttiaMqttBundle::class => ['all' => true],
+    Mattia\MqttBundle\MattiaMqttBundle::class => ['all' => true],
 ];
 ```
 
@@ -83,10 +83,10 @@ MQTT_TLS_CLIENT_CERT_KEY_PASSPHRASE=
 
 ### Step 4: Configure the Bundle
 
-Create `config/packages/attia_mqtt.yaml`:
+Create `config/packages/mattia_mqtt.yaml`:
 
 ```yaml
-attia_mqtt:
+mattia_mqtt:
   mqtt:
     host: "%env(MQTT_HOST)%"
     port: "%env(int:MQTT_PORT)%"
@@ -116,7 +116,7 @@ Inject the MQTT service into your controllers or services:
 
 namespace App\Controller;
 
-use Attia\MqttBundle\Service\MqttService;
+use Mattia\MqttBundle\Service\MqttService;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 
 class SensorController extends AbstractController

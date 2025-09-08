@@ -1,12 +1,12 @@
 {
-    "name": "attia/mqtt-bundle",
+    "name": "mattia/mqtt-bundle",
     "description": "A Symfony bundle for seamless MQTT integration and IoT messaging",
     "keywords": ["mqtt", "iot", "symfony", "bundle"],
     "type": "symfony-bundle",
     "license": "MIT",
-    "autoload": {
+    "autoload": {   
         "psr-4": {
-            "Attia\\MqttBundle\\": "src/"
+            "Mattia\\MqttBundle\\": "src/"
         }
     },
     "authors": [

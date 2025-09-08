@@ -1,10 +1,10 @@
 <?php
 
-namespace Attia\MqttBundle\Tests\Service;
+namespace Mattia\MqttBundle\Tests\Service;
 
-use Attia\MqttBundle\Contract\MqttClientInterface;
-use Attia\MqttBundle\Factory\MqttClientFactory;
-use Attia\MqttBundle\Service\MqttService;
+use Mattia\MqttBundle\Contract\MqttClientInterface;
+use Mattia\MqttBundle\Factory\MqttClientFactory;
+use Mattia\MqttBundle\Service\MqttService;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 

@@ -1,8 +1,8 @@
 <?php
 
-namespace Attia\MqttBundle\Adapter;
+namespace Mattia\MqttBundle\Adapter;
 
-use Attia\MqttBundle\Contract\MqttClientInterface;
+use Mattia\MqttBundle\Contract\MqttClientInterface;
 use PhpMqtt\Client\ConnectionSettings;
 use PhpMqtt\Client\Exceptions\ConnectingToBrokerFailedException;
 use PhpMqtt\Client\Exceptions\DataTransferException;

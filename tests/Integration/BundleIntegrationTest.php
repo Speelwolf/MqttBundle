@@ -1,9 +1,9 @@
 <?php
 
-namespace Attia\MqttBundle\Tests\Integration;
+namespace Mattia\MqttBundle\Tests\Integration;
 
-use Attia\MqttBundle\AttiaMqttBundle;
-use Attia\MqttBundle\Service\MqttService;
+use Mattia\MqttBundle\MattiaMqttBundle;
+use Mattia\MqttBundle\Service\MqttService;
 use PHPUnit\Framework\TestCase;
 use Symfony\Bundle\FrameworkBundle\FrameworkBundle;
 use Symfony\Component\Config\Loader\LoaderInterface;
@@ -35,39 +35,39 @@ class BundleIntegrationTest extends TestCase
 
     public function testBundleCanBeInstantiated(): void
     {
-        $bundle = new AttiaMqttBundle();
+        $bundle = new MattiaMqttBundle();
 
-        $this->assertInstanceOf(AttiaMqttBundle::class, $bundle);
+        $this->assertInstanceOf(MattiaMqttBundle::class, $bundle);
         $this->assertInstanceOf(BundleInterface::class, $bundle);
     }
 
     public function testBundleName(): void
     {
-        $bundle = new AttiaMqttBundle();
+        $bundle = new MattiaMqttBundle();
 
-        $this->assertEquals('AttiaMqttBundle', $bundle->getName());
+        $this->assertEquals('MattiaMqttBundle', $bundle->getName());
     }
 
     public function testBundlePath(): void
     {
-        $bundle = new AttiaMqttBundle();
+        $bundle = new MattiaMqttBundle();
 
         $this->assertDirectoryExists($bundle->getPath());
     }
 
     public function testBundleNamespace(): void
     {
-        $bundle = new AttiaMqttBundle();
+        $bundle = new MattiaMqttBundle();
 
-        $this->assertEquals('Attia\MqttBundle', $bundle->getNamespace());
+        $this->assertEquals('Mattia\MqttBundle', $bundle->getNamespace());
     }
 
     public function testBundleContainerExtension(): void
     {
-        $bundle = new AttiaMqttBundle();
+        $bundle = new MattiaMqttBundle();
 
         $this->assertInstanceOf(
-            \Attia\MqttBundle\DependencyInjection\AttiaMqttExtension::class,
+            \Mattia\MqttBundle\DependencyInjection\MattiaMqttExtension::class,
             $bundle->getContainerExtension(),
         );
     }
@@ -75,7 +75,7 @@ class BundleIntegrationTest extends TestCase
     public function testBundleWithKernel(): void
     {
         $kernel = new TestKernel([
-            'attia_mqtt' => [
+            'mattia_mqtt' => [
                 'mqtt' => [
                     'host' => 'test.invalid',
                     'port' => 1883,
@@ -83,7 +83,7 @@ class BundleIntegrationTest extends TestCase
                 ],
             ],
         ]);
-        $bundle = new AttiaMqttBundle();
+        $bundle = new MattiaMqttBundle();
 
         $kernel->addBundle($bundle);
         $kernel->boot();
@@ -105,7 +105,7 @@ class BundleIntegrationTest extends TestCase
     public function testBundleWithCustomConfiguration(): void
     {
         $kernel = new TestKernel([
-            'attia_mqtt' => [
+            'mattia_mqtt' => [
                 'mqtt' => [
                     'host' => 'test.invalid',
                     'port' => 8883,
@@ -118,7 +118,7 @@ class BundleIntegrationTest extends TestCase
             ],
         ]);
 
-        $bundle = new AttiaMqttBundle();
+        $bundle = new MattiaMqttBundle();
         $kernel->addBundle($bundle);
         $kernel->boot();
 
@@ -143,7 +143,7 @@ class BundleIntegrationTest extends TestCase
     {
         $kernel = new TestKernel([]);
 
-        $bundle = new AttiaMqttBundle();
+        $bundle = new MattiaMqttBundle();
         $kernel->addBundle($bundle);
         $kernel->boot();
 
@@ -216,12 +216,12 @@ class TestKernel extends Kernel
 
     public function getCacheDir(): string
     {
-        return sys_get_temp_dir().'/attia_mqtt_bundle_test_cache';
+        return sys_get_temp_dir().'/mattia_mqtt_bundle_test_cache';
     }
 
     public function getLogDir(): string
     {
-        return sys_get_temp_dir().'/attia_mqtt_bundle_test_logs';
+        return sys_get_temp_dir().'/mattia_mqtt_bundle_test_logs';
     }
 
     public function shutdown(): void

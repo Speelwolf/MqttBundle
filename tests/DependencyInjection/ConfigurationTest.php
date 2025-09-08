@@ -1,8 +1,8 @@
 <?php
 
-namespace Attia\MqttBundle\Tests\DependencyInjection;
+namespace Mattia\MqttBundle\Tests\DependencyInjection;
 
-use Attia\MqttBundle\DependencyInjection\Configuration;
+use Mattia\MqttBundle\DependencyInjection\Configuration;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Config\Definition\Processor;
 
@@ -39,7 +39,7 @@ class ConfigurationTest extends TestCase
         $processor = new Processor();
 
         $customConfig = [
-            'attia_mqtt' => [
+            'mattia_mqtt' => [
                 'mqtt' => [
                     'host' => 'mqtt.example.com',
                     'port' => 8883,
@@ -69,7 +69,7 @@ class ConfigurationTest extends TestCase
         $processor = new Processor();
 
         $tlsConfig = [
-            'attia_mqtt' => [
+            'mattia_mqtt' => [
                 'mqtt' => [
                     'use_tls' => true,
                     'tls_verify_peer' => false,
@@ -103,7 +103,7 @@ class ConfigurationTest extends TestCase
         $processor = new Processor();
 
         $partialConfig = [
-            'attia_mqtt' => [
+            'mattia_mqtt' => [
                 'mqtt' => [
                     'host' => 'custom.host.com',
                     'use_tls' => true,
@@ -189,7 +189,7 @@ class ConfigurationTest extends TestCase
         $processor = new Processor();
 
         $invalidConfig = [
-            'attia_mqtt' => [
+            'mattia_mqtt' => [
                 'mqtt' => [
                     'port' => 'invalid_port',
                 ],
@@ -206,7 +206,7 @@ class ConfigurationTest extends TestCase
         $processor = new Processor();
 
         $invalidConfig = [
-            'attia_mqtt' => [
+            'mattia_mqtt' => [
                 'mqtt' => [
                     'use_tls' => 'invalid_boolean',
                 ],
@@ -223,7 +223,7 @@ class ConfigurationTest extends TestCase
         $processor = new Processor();
 
         $invalidConfig = [
-            'attia_mqtt' => [
+            'mattia_mqtt' => [
                 'mqtt' => [
                     'connect_timeout' => 'invalid_timeout',
                 ],

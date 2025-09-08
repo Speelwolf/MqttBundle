@@ -1,39 +1,39 @@
 <?php
 
-namespace Attia\MqttBundle\Tests;
+namespace Mattia\MqttBundle\Tests;
 
-use Attia\MqttBundle\AttiaMqttBundle;
-use Attia\MqttBundle\DependencyInjection\AttiaMqttExtension;
+use Mattia\MqttBundle\DependencyInjection\MattiaMqttExtension;
+use Mattia\MqttBundle\MattiaMqttBundle;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\HttpKernel\Bundle\BundleInterface;
 
-class AttiaMqttBundleTest extends TestCase
+class MattiaMqttBundleTest extends TestCase
 {
     public function testBundleImplementsBundleInterface(): void
     {
-        $bundle = new AttiaMqttBundle();
+        $bundle = new MattiaMqttBundle();
 
         $this->assertInstanceOf(BundleInterface::class, $bundle);
     }
 
     public function testBundleName(): void
     {
-        $bundle = new AttiaMqttBundle();
+        $bundle = new MattiaMqttBundle();
 
-        $this->assertEquals('AttiaMqttBundle', $bundle->getName());
+        $this->assertEquals('MattiaMqttBundle', $bundle->getName());
     }
 
     public function testBundleNamespace(): void
     {
-        $bundle = new AttiaMqttBundle();
+        $bundle = new MattiaMqttBundle();
 
-        $this->assertEquals('Attia\MqttBundle', $bundle->getNamespace());
+        $this->assertEquals('Mattia\MqttBundle', $bundle->getNamespace());
     }
 
     public function testBundlePath(): void
     {
-        $bundle = new AttiaMqttBundle();
+        $bundle = new MattiaMqttBundle();
 
         $path = $bundle->getPath();
 
@@ -43,26 +43,26 @@ class AttiaMqttBundleTest extends TestCase
 
     public function testBundleContainerExtension(): void
     {
-        $bundle = new AttiaMqttBundle();
+        $bundle = new MattiaMqttBundle();
 
         $extension = $bundle->getContainerExtension();
 
-        $this->assertInstanceOf(AttiaMqttExtension::class, $extension);
+        $this->assertInstanceOf(MattiaMqttExtension::class, $extension);
     }
 
     public function testBundleContainerExtensionAlias(): void
     {
-        $bundle = new AttiaMqttBundle();
+        $bundle = new MattiaMqttBundle();
 
         $extension = $bundle->getContainerExtension();
 
         $this->assertNotNull($extension);
-        $this->assertEquals('attia_mqtt', $extension->getAlias());
+        $this->assertEquals('mattia_mqtt', $extension->getAlias());
     }
 
     public function testBundleBuild(): void
     {
-        $bundle = new AttiaMqttBundle();
+        $bundle = new MattiaMqttBundle();
         $container = new ContainerBuilder();
 
         $bundle->build($container);
@@ -72,7 +72,7 @@ class AttiaMqttBundleTest extends TestCase
 
     public function testBundleBoot(): void
     {
-        $bundle = new AttiaMqttBundle();
+        $bundle = new MattiaMqttBundle();
 
         $bundle->boot();
 
@@ -81,7 +81,7 @@ class AttiaMqttBundleTest extends TestCase
 
     public function testBundleShutdown(): void
     {
-        $bundle = new AttiaMqttBundle();
+        $bundle = new MattiaMqttBundle();
 
         $bundle->shutdown();
 
@@ -90,7 +90,7 @@ class AttiaMqttBundleTest extends TestCase
 
     public function testBundleParentClass(): void
     {
-        $bundle = new AttiaMqttBundle();
+        $bundle = new MattiaMqttBundle();
 
         $this->assertInstanceOf(\Symfony\Component\HttpKernel\Bundle\Bundle::class, $bundle);
     }

@@ -1,8 +1,8 @@
 <?php
 
-namespace Attia\MqttBundle\Command;
+namespace Mattia\MqttBundle\Command;
 
-use Attia\MqttBundle\Service\MqttService;
+use Mattia\MqttBundle\Service\MqttService;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;
